@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ComplyPulse — Microsoft 365 Access Risk Checks for Medical Practices</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <style>
     :root {
       --bg: #081018;
@@ -246,6 +246,11 @@
     gtag('js', new Date());
     gtag('config', 'G-QB5HBRHCM9', { page_location: window.location.origin + window.location.pathname });
   </script>
+<meta name="description" content="ComplyPulse helps medical practices review Microsoft 365 access risks and identify accounts that need attention.">
+<link rel="canonical" href="https://comply.profitharborai.com/">
+<meta property="og:title" content="ComplyPulse | Microsoft 365 Access Risk Checks">
+<meta property="og:description" content="ComplyPulse helps medical practices review Microsoft 365 access risks and identify accounts that need attention.">
+<meta property="og:url" content="https://comply.profitharborai.com/">
 </head>
 <body>
 
@@ -275,7 +280,7 @@
 
   <section class="hero">
     <div class="hero-logo-wrap">
-      <img src="logo.jpg" alt="ComplyPulse Shield Logo" class="hero-logo" onerror="this.parentElement.style.display='none';" />
+      <img src="logo.jpg" alt="ComplyPulse Shield Logo" class="hero-logo" onerror="this.parentElement.style.display='none';" loading="lazy" decoding="async" />
     </div>
     <div class="pill">Microsoft 365 Access &amp; Third-Party App Checks for Medical Practices</div>
     <h1>Know Who Still Has Access to Your Practice.</h1>
@@ -314,7 +319,7 @@
       <div class="dash-topbar">
         <div class="dash-title">
           <span class="status-dot" id="statusDot"></span>
-          <input type="text" class="client-input" id="workspaceInput" value="Sample Practice — Northstar Outpatient & Dental (85 Staff)" onchange="state.workspaceName = this.value" title="Edit practice or clinic name for your Access Risk Report" />
+          <input type="text" class="client-input" id="workspaceInput" value="Sample Practice — Northstar Outpatient & Dental (85 Staff)" onchange="state.workspaceName = this.value" title="Edit practice or clinic name for your Access Risk Report" aria-label="input" />
         </div>
         <div class="dash-controls">
           <button class="btn btn-primary btn-sm" id="btnSaveScan" onclick="saveCurrentScan()">Save Audit Snapshot</button>
@@ -326,7 +331,7 @@
       <div class="framework-bar">
         <div class="fw-group">
           <span class="fw-label">Reference Mapping:</span>
-          <select class="fw-select" id="frameworkSelect" onchange="render()">
+          <select class="fw-select" id="frameworkSelect" onchange="render()" aria-label="select">
             <option value="HIPAA" selected>HIPAA Security Rule Reference (45 CFR § 164.308 / § 164.312)</option>
             <option value="SOC2">SOC 2 Type II Reference (Access &amp; Logical Security)</option>
             <option value="ISO27001">ISO/IEC 27001:2022 Reference (Identity &amp; Access)</option>
@@ -485,7 +490,7 @@
 
   <footer>
     <span class="footer-brand">
-      <img src="logo.jpg" alt="" class="footer-logo" onerror="this.style.display='none';" />
+      <img src="logo.jpg" alt="" class="footer-logo" onerror="this.style.display='none';" loading="lazy" decoding="async" />
       <strong>ComplyPulse</strong>
     </span>
     &copy; 2026 ProfitHarbor AI (comply.profitharborai.com) &bull; Microsoft 365 Access Risk Reporting &bull;
@@ -516,15 +521,15 @@
 
       <div class="form-group">
         <label>Directory (Tenant) ID <span style="color:var(--muted);font-weight:400;">— Microsoft 365 Organization ID</span></label>
-        <input type="text" id="inTenantId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+        <input type="text" id="inTenantId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" aria-label="xxxxxxxx xxxx xxxx xxxx xxxxxxxxxxxx" />
       </div>
       <div class="form-group">
         <label>Application (Client) ID <span style="color:var(--muted);font-weight:400;">— Read-Only Audit App ID</span></label>
-        <input type="text" id="inClientId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+        <input type="text" id="inClientId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" aria-label="xxxxxxxx xxxx xxxx xxxx xxxxxxxxxxxx" />
       </div>
       <div class="form-group">
         <label>Client Secret Value <span style="color:var(--muted);font-weight:400;">— Read-Only App Secret Key</span></label>
-        <input type="password" id="inClientSecret" placeholder="Paste Read-Only App Secret" />
+        <input type="password" id="inClientSecret" placeholder="Paste Read-Only App Secret" aria-label="Paste Read Only App Secret" />
       </div>
       <div class="error-msg" id="scanError"></div>
       <div class="modal-actions">
@@ -541,11 +546,11 @@
       <p>Save point-in-time Access Risk Report snapshots for your clinic workspace.</p>
       <div class="form-group">
         <label>Practice / Work Email</label>
-        <input type="email" id="authEmail" placeholder="admin@yourclinic.com" />
+        <input type="email" id="authEmail" placeholder="admin@yourclinic.com" aria-label="admin@yourclinic.com" />
       </div>
       <div class="form-group">
         <label>Password (min 6 characters)</label>
-        <input type="password" id="authPassword" placeholder="••••••••" />
+        <input type="password" id="authPassword" placeholder="••••••••" aria-label="••••••••" />
       </div>
       <div class="error-msg" id="authError"></div>
       <div class="success-msg" id="authSuccess"></div>
@@ -577,7 +582,7 @@
       <pre class="code-box" id="actionScriptBox"></pre>
       <div class="form-group" style="margin-top:14px;">
         <label>Reviewer Note or BAA Reference (Optional — Included in Report)</label>
-        <input type="text" id="waiverNoteInput" placeholder="e.g., BAA documented on file; reviewed by clinic privacy lead" />
+        <input type="text" id="waiverNoteInput" placeholder="e.g., BAA documented on file; reviewed by clinic privacy lead" aria-label="e.g., BAA documented on file; reviewed by clinic privacy lead" />
       </div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="document.getElementById('actionModal').classList.remove('open')">Close</button>
@@ -1053,7 +1058,7 @@ Write-Host "Directory ID: $TenantId | App ID: $AppId | Secret: $Secret" -Foregro
         `<table><thead><tr><th>Ref</th><th>Check</th><th>Status</th><th>Findings Summary</th></tr></thead><tbody>${rows}</tbody></table>`,
         `<h2>2. Logged Review Notes &amp; Exceptions</h2>`,
         `<table><thead><tr><th>Ref</th><th>Account / App</th><th>Reviewer Note</th><th>Timestamp</th></tr></thead><tbody>${waiverRows || '<tr><td colspan="4">No review notes logged.</td></tr>'}</tbody></table>`,
-        `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="window.print()" style="display:none;" />`,
+        `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="window.print()" style="display:none;" loading="lazy" decoding="async" />`,
         `</body></html>`
       ].join(""));
       win.document.close();
