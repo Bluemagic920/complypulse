@@ -261,6 +261,7 @@
 <meta name="twitter:description" content="Microsoft 365 access risk checks for medical practices, with read-only scans and downloadable access risk reports.">
 <meta name="twitter:image" content="https://comply.profitharborai.com/logo.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"ProfitHarbor AI LLC","url":"https://profitharborai.com/","email":"support@profitharborai.com"},{"@type":"SoftwareApplication","name":"ComplyPulse","url":"https://comply.profitharborai.com/","description":"Microsoft 365 access risk checks for medical practices, with read-only scans and downloadable access risk reports.","applicationCategory":"BusinessApplication","operatingSystem":"Web"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ComplyPulse check?","acceptedAnswer":{"@type":"Answer","text":"ComplyPulse reviews selected Microsoft 365 user, guest and connected application records for access risks."}},{"@type":"Question","name":"Does ComplyPulse access patient records or email contents?","acceptedAnswer":{"@type":"Answer","text":"No. The scan does not query EHR databases or mailbox message contents."}},{"@type":"Question","name":"Is ComplyPulse a complete HIPAA Security Risk Analysis?","acceptedAnswer":{"@type":"Answer","text":"No. It provides scoped, point-in-time access risk reports to support broader safeguard documentation, not a complete organizational risk analysis."}},{"@type":"Question","name":"What permissions are required?","acceptedAnswer":{"@type":"Answer","text":"The scan requests read-only Microsoft Graph permissions: User.Read.All, AuditLog.Read.All and Application.Read.All."}},{"@type":"Question","name":"Can I export findings?","acceptedAnswer":{"@type":"Answer","text":"Yes. ComplyPulse provides downloadable Access Risk Reports in PDF and CSV formats."}}]}]}</script>
+  <style>html,body{max-width:100%;overflow-x:hidden;}*{box-sizing:border-box;}</style>
 </head>
 <body>
 
@@ -1073,7 +1074,7 @@ Write-Host "Directory ID: $TenantId | App ID: $AppId | Secret: $Secret" -Foregro
         `<table><thead><tr><th>Ref</th><th>Check</th><th>Status</th><th>Findings Summary</th></tr></thead><tbody>${rows}</tbody></table>`,
         `<h2>2. Logged Review Notes &amp; Exceptions</h2>`,
         `<table><thead><tr><th>Ref</th><th>Account / App</th><th>Reviewer Note</th><th>Timestamp</th></tr></thead><tbody>${waiverRows || '<tr><td colspan="4">No review notes logged.</td></tr>'}</tbody></table>`,
-        `<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="window.print()" style="display:none;" loading="lazy" decoding="async" />`,
+        `<img alt="yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="window.print()" style="display:none;" loading="lazy" decoding="async" />`,
         `</body></html>`
       ].join(""));
       win.document.close();
